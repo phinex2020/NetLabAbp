@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NetLab.Wpf.Application.Contrats\NetLab.Wpf.Services.Contracts.csproj" />
+    <ProjectReference Include="..\Yi.Abp.Domain\Yi.Abp.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,126 @@
+﻿<UserControl x:Class="NetLab.Wpf.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:vm="clr-namespace:NetLab.Wpf.ViewModels"
+             Width="320"
+             Height="400"
+             d:DataContext="{d:DesignInstance vm:LoginViewModel}"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             mc:Ignorable="d">
+	<prism:Dialog.WindowStyle>
+		<StaticResource ResourceKey="PrismDialogWindowStyle" />
+	</prism:Dialog.WindowStyle>
+
+	<!--  主容器，添加背景色和圆角边框  -->
+	<Border Padding="24"
+	        Background="{StaticResource MaterialDesignPaper}"
+	        BorderBrush="Gray"
+	        BorderThickness="1"
+	        CornerRadius="10"
+	        Cursor="">
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="80" />
+				<!--  Title  -->
+				<RowDefinition Height="Auto" />
+				<!--  Username Label  -->
+				<RowDefinition Height="Auto" />
+				<!--  Username Input  -->
+				<RowDefinition Height="Auto" />
+				<!--  Password Label  -->
+				<RowDefinition Height="Auto" />
+				<!--  Password Input  -->
+
+				<RowDefinition Height="Auto" />
+				<!--  Remember Me  -->
+				<RowDefinition Height="Auto" />
+				<!--  Buttons  -->
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+
+			<!--  Title  -->
+			<TextBlock Grid.Row="0"
+			           Margin="15"
+			           HorizontalAlignment="Center"
+			           VerticalAlignment="Top"
+			           FontSize="30"
+			           FontWeight="SemiBold"
+			           Text="用户登录" />
+
+			<!--  Username Label (Optional with Material Design Hints)  -->
+			<!-- <Label Grid.Row="1" Content="用户名:" /> -->
+
+			<!--  EmployeeId Input  -->
+			<TextBox x:Name="EmployeeIdTextBox"
+			         Grid.Row="2"
+			         Height="40"
+			         HorizontalContentAlignment="Center"
+			         materialDesign:HintAssist.Hint="用户名"
+			         materialDesign:HintAssist.IsFloating="True"
+			         Cursor=""
+			         FontSize="16"
+			         FontWeight="SemiBold"
+			         KeyDown="EmployeeIdTextBox_KeyDown"
+			         Text="{Binding EmployeeId, UpdateSourceTrigger=PropertyChanged}"
+			         TextAlignment="Center" />
+
+			<TextBlock Grid.Row="3"
+			           Margin="15"
+			           VerticalAlignment="Center"
+			           FontSize="16"
+			           FontWeight="SemiBold"
+			           Text="{Binding RealName}"
+			           TextAlignment="Center" />
+
+			<!--  Password Input  -->
+			<PasswordBox x:Name="PasswordBox"
+			             Grid.Row="4"
+			             Height="40"
+			             HorizontalContentAlignment="Center"
+			             materialDesign:HintAssist.Hint="密码"
+			             materialDesign:HintAssist.IsFloating="True"
+			             FontSize="16"
+			             FontWeight="SemiBold"
+			             KeyDown="PasswordBox_KeyDown" />
+
+			<!--  Remember Me  -->
+			<CheckBox Grid.Row="5"
+			          Margin="5"
+			          Content="记住我"
+			          IsChecked="{Binding RememberMe}" />
+
+			<!--  Error Message  -->
+			<TextBlock Grid.Row="7"
+			           Margin="10,5"
+			           FontSize="13"
+			           Foreground="Red"
+			           Text="{Binding ErrorMessage}"
+			           TextWrapping="Wrap" />
+
+			<!--  Buttons  -->
+			<StackPanel Grid.Row="6"
+			            HorizontalAlignment="Right"
+			            Orientation="Horizontal">
+				<Button x:Name="CancelButton"
+				        Width="80"
+				        Height="36"
+				        Margin="10"
+				        Command="{Binding CancelCommand}"
+				        Content="取消" />
+				<Button x:Name="LoginButton"
+				        Width="80"
+				        Height="36"
+				        Margin="10"
+				        Command="{Binding LoginCommand}"
+				        Content="登录"
+				        Cursor="Hand"
+				        IsDefault="True" />
+				<!--  IsDefault=True 使得按 Enter 键时默认触发此按钮  -->
+			</StackPanel>
+		</Grid>
+	</Border>
+</UserControl>
